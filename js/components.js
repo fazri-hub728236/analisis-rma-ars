@@ -826,7 +826,8 @@
       let lf = 0;
       marks.forEach((mk, i) => {
         const x2 = pos2(o.goals[i].min);
-        lf = x2 - last < 70 && lf === 0 ? 34 : 0;
+        // squeezed line: wider labels ("45+3'") need more room, so lift sooner
+        lf = x2 - last < 100 && lf === 0 ? 34 : 0;
         last = x2;
         tl.to(mk, { x: x2 - pos(o.goals[i].min), duration: 0.8, ease: "power3.inOut" }, t);
         tl.to(mk.querySelector(".min"), { y: lifts[i] - lf, duration: 0.8, ease: "power3.inOut" }, t);
