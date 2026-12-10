@@ -229,6 +229,7 @@
     T.piece = (p) => piece(T, p);
     T.ball = (b) => ball(T, b);
     T.arrow = (kind, pts, a) => arrow(T, kind, pts, a);
+    T.zone = (z) => zone(T, z);
     return T;
   }
 
@@ -239,16 +240,17 @@
    * appear / say (name over the head) / along / moveTo / hop / slip / fall / standUp / hide.
    */
   function piece(T, opts) {
-    const o = Object.assign({ w: 64, h: 144 }, opts);
+    const o = Object.assign({ w: 62, h: 178, lean: -76 }, opts);
     const c = TEAM[o.team];
     const id = "pw" + ++uid;
     const root = H("div", { class: "piece", style: "opacity:0" }, T.pieces);
     gsap.set(root, { x: o.x * K, y: o.y * K });
     const shadow = H("div", { class: "shadow", style: `left:${-o.w * 0.95}px;top:${-o.w * 0.35}px;width:${o.w * 1.9}px;height:${o.w * 1.25}px` }, root);
     gsap.set(shadow, { x: 10, y: 22 });
-    H("div", { class: "base", style: `left:${-o.w * 0.58}px;top:${-o.w * 0.58}px;width:${o.w * 1.16}px;height:${o.w * 1.16}px;background:radial-gradient(circle at 40% 35%, ${c.light}, ${c.fill} 45%, ${c.base});border:3px solid ${c.rim};box-shadow:0 0 0 2px rgba(0,0,0,0.35)` }, root);
+    H("div", { class: "base", style: `left:${-o.w * 0.5}px;top:${-o.w * 0.5}px;width:${o.w}px;height:${o.w}px;background:radial-gradient(circle at 40% 35%, ${c.light}, ${c.fill} 45%, ${c.base});border:3px solid ${c.rim};box-shadow:0 0 0 2px rgba(0,0,0,0.35)` }, root);
     const stand = H("div", { class: "stand", style: `left:${-o.w / 2}px;top:${-o.h}px;width:${o.w}px;height:${o.h}px` }, root);
-    gsap.set(stand, { rotationX: -90 });
+    // stands up off the board, leaning a little towards the camera so the pawn reads tall
+    gsap.set(stand, { rotationX: o.lean });
     const body = H("div", { class: "body" }, stand);
     const svg = S("svg", { viewBox: "0 0 100 200", width: o.w, height: o.h }, body);
     const defs = S("defs", {}, svg);
@@ -256,10 +258,11 @@
     S("stop", { offset: 0, "stop-color": c.dark }, gr);
     S("stop", { offset: 0.38, "stop-color": c.light }, gr);
     S("stop", { offset: 1, "stop-color": c.dark }, gr);
-    const shape = "M50 4 a28 28 0 1 1 -0.01 0 Z M33 90 Q30 100 36 112 Q20 140 18 196 L82 196 Q80 140 64 112 Q70 100 67 90 Z";
+    // classic pawn: round head, collar, tapered body, wide foot
+    const shape = "M50 6 a24 24 0 1 1 -0.01 0 Z M30 58 h40 a6 6 0 0 1 0 12 h-40 a6 6 0 0 1 0 -12 Z M38 70 Q36 120 22 168 L78 168 Q64 120 62 70 Z M12 166 h76 a6 6 0 0 1 6 6 v14 a8 8 0 0 1 -8 8 h-72 a8 8 0 0 1 -8 -8 v-14 a6 6 0 0 1 6 -6 Z";
     S("path", { d: shape, fill: `url(#${id}g)`, stroke: c.rim, "stroke-width": o.team === "rma" ? 6 : 4, "stroke-linejoin": "round" }, svg);
-    S("ellipse", { cx: 40, cy: 22, rx: 10, ry: 7, fill: "#ffffff", opacity: 0.45 }, svg); // spec highlight
-    H("div", { class: "num", text: String(o.num), style: `top:${o.h * 0.6}px;font-size:${o.w * 0.62}px;color:${c.ink};text-shadow:${o.team === "ars" ? "0 2px 0 rgba(0,0,0,0.35)" : "none"}` }, body);
+    S("ellipse", { cx: 41, cy: 20, rx: 8, ry: 6, fill: "#ffffff", opacity: 0.5 }, svg); // spec highlight
+    H("div", { class: "num", text: String(o.num), style: `top:${o.h * 0.56}px;font-size:${o.w * 0.5}px;color:${c.ink};text-shadow:${o.team === "ars" ? "0 2px 0 rgba(0,0,0,0.35)" : "none"}` }, body);
     const name = H("div", { class: "name", text: o.name || "" }, body);
     gsap.set(name, { xPercent: -50 });
 
@@ -430,11 +433,121 @@
     return A;
   }
 
+  // ------------------------------------------------------------------ zone on the board
+
+  /** Pulsing glow ring on the board (gaps, danger areas). opts: { x, y, r, color }. */
+  function zone(T, opts) {
+    const o = Object.assign({ r: 6, color: "#2EC4F1" }, opts);
+    const g = S("g", { opacity: 0 }, T.ink);
+    const disc = S("circle", { cx: o.x, cy: o.y, r: o.r, fill: o.color, "fill-opacity": 0.18, stroke: o.color, "stroke-width": 0.45, filter: T.fx.soft }, g);
+    const ring = S("circle", { cx: o.x, cy: o.y, r: o.r, fill: "none", stroke: o.color, "stroke-width": 0.35, opacity: 0 }, g);
+    const Z = { g };
+    Z.show = function (tl, t) {
+      tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t);
+      tl.fromTo(disc, { attr: { r: o.r * 0.3 } }, { attr: { r: o.r }, duration: 0.5, ease: "back.out(2)" }, t);
+      return Z;
+    };
+    /** Pulse for dur seconds (finite repeats). */
+    Z.pulse = function (tl, t, dur) {
+      const period = 0.9;
+      const n = Math.max(1, Math.floor(dur / period));
+      for (let i = 0; i < n; i++) {
+        const at = t + i * period;
+        tl.fromTo(ring, { attr: { r: o.r }, opacity: 0.95 }, { attr: { r: o.r * 1.7 }, opacity: 0, duration: period * 0.95, ease: "power1.out", immediateRender: false }, at);
+        tl.fromTo(disc, { attr: { "fill-opacity": 0.34 } }, { attr: { "fill-opacity": 0.14 }, duration: period, ease: "sine.inOut", immediateRender: false }, at);
+      }
+      return Z;
+    };
+    Z.hide = function (tl, t) {
+      tl.to(g, { opacity: 0, duration: 0.35 }, t);
+      return Z;
+    };
+    return Z;
+  }
+
+  // ------------------------------------------------------------------ 2D: channel brand pill
+
+  /** "OFFSIDE TIAP HARI" pill just above the narration captions, left aligned, always on. */
+  function brandPill(parent, opts) {
+    const o = Object.assign({ left: 90, top: 1218 }, opts);
+    const p = H("div", { class: "brand", style: `left:${o.left}px;top:${o.top}px` }, parent);
+    const ic = S("svg", { class: "ico", viewBox: "-12 -12 24 24", width: 30, height: 30 }, p);
+    S("circle", { r: 11, fill: "#ffffff" }, ic);
+    S("path", { d: "M0 -4.2 L4 -1.3 L2.5 3.4 L-2.5 3.4 L-4 -1.3 Z", fill: "#0B1426" }, ic);
+    for (const [x1, y1, x2, y2] of [[0, -4.2, 0, -11], [4, -1.3, 10.4, -3.4], [2.5, 3.4, 6.5, 8.9], [-2.5, 3.4, -6.5, 8.9], [-4, -1.3, -10.4, -3.4]]) S("line", { x1, y1, x2, y2, stroke: "#0B1426", "stroke-width": 1.6 }, ic);
+    H("span", { text: "OFFSIDE TIAP HARI" }, p);
+    return { el: p };
+  }
+
+  // ------------------------------------------------------------------ 2D: big centre number
+
+  /** A huge glowing word or number in the middle of the screen ("4'"). */
+  function bigText(parent, opts) {
+    const o = Object.assign({ top: 560 }, opts);
+    const e = H("div", { class: "big", style: `top:${o.top}px;opacity:0` }, parent);
+    const B = { el: e };
+    B.show = function (tl, t, text, dur) {
+      tl.set(e, { innerText: text }, t);
+      tl.fromTo(e, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: dur || 1.2, ease: "power2.out" }, t);
+      return B;
+    };
+    B.hide = function (tl, t) {
+      tl.to(e, { opacity: 0, scale: 1.2, duration: 0.35, ease: "power2.in" }, t);
+      return B;
+    };
+    return B;
+  }
+
+  // ------------------------------------------------------------------ 2D: rewind
+
+  /** Tape-rewind overlay: scanlines, a "◀◀" sign and a shaky picture. play(tl, t, dur, shake). */
+  function rewind(parent) {
+    const r = H("div", { class: "rewind", style: "opacity:0" }, parent);
+    H("div", { class: "lines" }, r);
+    H("div", { class: "sign", text: "◀◀" }, r);
+    const R = { el: r };
+    R.play = function (tl, t, dur, shake) {
+      tl.to(r, { opacity: 1, duration: 0.12 }, t);
+      tl.to(r, { opacity: 0, duration: 0.2 }, t + dur - 0.2);
+      if (shake) {
+        const kf = [];
+        const rnd = rng(17);
+        const n = Math.max(4, Math.round(dur / 0.06));
+        for (let i = 0; i < n; i++) kf.push({ x: (rnd() - 0.5) * 26, skewX: (rnd() - 0.5) * 4, duration: dur / (n + 1) });
+        kf.push({ x: 0, skewX: 0, duration: dur / (n + 1) });
+        tl.to(shake, { keyframes: kf }, t);
+      }
+      return R;
+    };
+    return R;
+  }
+
+  // ------------------------------------------------------------------ 2D: follow card
+
+  /** End card: "FOLLOW" then a big "OFFSIDE TIAP HARI" that pops in. */
+  function followCard(parent) {
+    const c = H("div", { class: "follow", style: "opacity:0" }, parent);
+    const card = H("div", { class: "card" }, c);
+    const f = H("div", { class: "f", text: "FOLLOW" }, card);
+    const n1 = H("div", { class: "n", text: "OFFSIDE" }, card);
+    const n2 = H("div", { class: "n", text: "TIAP HARI" }, card);
+    const F = { el: c };
+    F.show = function (tl, t) {
+      tl.to(c, { opacity: 1, duration: 0.3 }, t);
+      tl.fromTo(card, { scale: 0.6, y: 60 }, { scale: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, t);
+      tl.fromTo(f, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, t + 0.2);
+      tl.fromTo(n1, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.6)" }, t + 0.6);
+      tl.fromTo(n2, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.6)" }, t + 0.8);
+      return F;
+    };
+    return F;
+  }
+
   // ------------------------------------------------------------------ 2D: position tag
 
   /** Small "ilustrasi posisi" tag in a screen corner. */
   function posTag(parent, opts) {
-    const o = Object.assign({ left: 70, top: 1196, text: "ilustrasi posisi" }, opts);
+    const o = Object.assign({ left: 60, top: 372, text: "ilustrasi posisi" }, opts);
     const e = H("div", { class: "tag", text: o.text, style: `left:${o.left}px;top:${o.top}px;opacity:0` }, parent);
     return {
       el: e,
@@ -452,7 +565,7 @@
   // ------------------------------------------------------------------ 2D: score bug
 
   function scoreBug(parent, opts) {
-    const o = Object.assign({ ars: 0, rma: 0 }, opts);
+    const o = Object.assign({ ars: 0, rma: 0, clock: "0'" }, opts);
     const b = H("div", { class: "bug", style: "opacity:0" }, parent);
     H("div", { class: "side ars", text: "ARS" }, b);
     const sc = H("div", { class: "sc" }, b);
@@ -460,8 +573,9 @@
     H("span", { class: "d", text: "–" }, sc);
     const r = H("span", { text: String(o.rma) }, sc);
     H("div", { class: "side rma", text: "RMA" }, b);
+    const clk = H("div", { class: "clk", text: o.clock }, b);
     const fl = H("div", { class: "flash" }, b);
-    const B = { el: b, ars: a, rma: r };
+    const B = { el: b, ars: a, rma: r, clock: clk };
     B.show = function (tl, t) {
       tl.fromTo(b, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, t);
       return B;
@@ -470,14 +584,19 @@
       tl.to(b, { opacity: 0, x: -30, duration: 0.3 }, t);
       return B;
     };
-    /** v: { ars, rma } — swaps with a light sweep and a pop on the changed number. */
-    B.set = function (tl, t, v) {
-      tl.fromTo(fl, { opacity: 0, xPercent: -100 }, { keyframes: { "0%": { opacity: 0, xPercent: -100 }, "30%": { opacity: 1 }, "100%": { opacity: 0, xPercent: 100 } }, duration: 0.5, immediateRender: false }, t);
-      for (const k of ["ars", "rma"]) {
+    /** v: { ars, rma, clock } — swaps with a light sweep and a pop on what changed. quiet: no sweep. */
+    B.set = function (tl, t, v, quiet) {
+      if (!quiet) tl.fromTo(fl, { opacity: 0, xPercent: -100 }, { keyframes: { "0%": { opacity: 0, xPercent: -100 }, "30%": { opacity: 1 }, "100%": { opacity: 0, xPercent: 100 } }, duration: 0.5, immediateRender: false }, t);
+      for (const k of ["ars", "rma", "clock"]) {
         if (v[k] == null) continue;
         tl.set(B[k], { innerText: v[k] }, t + 0.16);
-        tl.fromTo(B[k], { scale: 1.7, color: "#2EC4F1" }, { scale: 1, color: "#FFFFFF", duration: 0.5, ease: "back.out(2)", immediateRender: false }, t + 0.16);
+        if (!quiet) tl.fromTo(B[k], { scale: 1.6, color: "#2EC4F1" }, { scale: 1, color: k === "clock" ? "#0B1426" : "#FFFFFF", duration: 0.5, ease: "back.out(2)", immediateRender: false }, t + 0.16);
       }
+      return B;
+    };
+    /** A quick double blink of the whole bug (for "baru empat menit"). */
+    B.blink = function (tl, t) {
+      tl.to(b, { keyframes: [{ opacity: 0.15, duration: 0.08 }, { opacity: 1, duration: 0.08 }, { opacity: 0.15, duration: 0.08 }, { opacity: 1, duration: 0.1 }] }, t);
       return B;
     };
     return B;
@@ -528,7 +647,25 @@
     G.goal = function (tl, t, i) {
       const mk = marks[i];
       G.runTo(tl, t, o.goals[i].min, 0.5);
-      tl.fromTo(mk, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.6)" }, t + 0.35);
+      tl.fromTo(mk, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.6)", immediateRender: false }, t + 0.35);
+      return G;
+    };
+    /** Fill several markers fast, one after another. */
+    G.fill = function (tl, t, ids, step) {
+      const st = step || 0.16;
+      ids.forEach((i, k) => {
+        const at = t + k * st;
+        tl.to(run, { scaleX: Math.min(1, o.goals[i].min / o.end), duration: st, ease: "none" }, at);
+        tl.fromTo(marks[i], { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)", immediateRender: false }, at + st * 0.5);
+      });
+      return G;
+    };
+    /** Rewind: markers vanish from last to first and the line shrinks back to 0'. */
+    G.clear = function (tl, t, dur) {
+      const d = dur || 0.8;
+      const n = marks.length;
+      marks.forEach((mk, i) => tl.to(mk, { opacity: 0, scale: 0.4, duration: 0.12, ease: "power2.in" }, t + ((n - 1 - i) / n) * d));
+      tl.to(run, { scaleX: 0, duration: d, ease: "power1.in" }, t);
       return G;
     };
     return G;
@@ -648,5 +785,5 @@
     return G;
   }
 
-  window.FX = { room, vignette, table, scoreBug, goalTimeline, chapterCard, vsSplit, goalFlash, posTag, curve, rng, K };
+  window.FX = { room, vignette, table, scoreBug, goalTimeline, chapterCard, vsSplit, goalFlash, posTag, brandPill, bigText, rewind, followCard, curve, rng, K };
 })();

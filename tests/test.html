@@ -16,22 +16,6 @@
         position: absolute;
         inset: 0;
       }
-      /* stand-in for the narration captions (lower third), to judge spacing */
-      .capzone {
-        position: absolute;
-        left: 90px;
-        width: 810px;
-        top: 1290px;
-        height: 150px;
-        border: 2px dashed rgba(255, 255, 255, 0.22);
-        border-radius: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font: 700 22px/1 "Inter Local", sans-serif;
-        letter-spacing: 0.1em;
-        color: rgba(255, 255, 255, 0.4);
-      }
     </style>
   </head>
   <body>
@@ -59,10 +43,6 @@
           { min: 48, label: "45+3'", team: "rma" },
         ],
       });
-      const cap = document.createElement("div");
-      cap.className = "capzone";
-      cap.textContent = "ZONA CAPTION NARASI";
-      stage.appendChild(cap);
 
       // ---- 0–1.5: the table fades up, camera settles from higher
       T.show(tl, 0.1, 1.0);
@@ -147,6 +127,7 @@
       T.camera(tl, 19.4, { x: 34, y: 60, zoom: 0.7, spin: 0, tilt: 60 }, 3.0);
 
       FX.vignette(stage);
+      FX.brandPill(stage);
       tl.to({}, { duration: DUR }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["test"] = tl;
