@@ -574,7 +574,9 @@ body {
   padding: 0 22px 0 12px;
   border-radius: 999px;
   background: rgba(230, 57, 70, 0.82);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  /* white rim + dark halo: stays readable on the red VS half too */
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 5px rgba(4, 7, 15, 0.55), 0 10px 26px rgba(0, 0, 0, 0.45);
   font: 400 30px/1 var(--font-title);
   letter-spacing: 0.03em;
   color: #fff;
