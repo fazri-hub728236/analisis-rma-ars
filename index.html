@@ -19,26 +19,40 @@
     </style>
   </head>
   <body>
-    <!-- "Arsenal 2-4 Real Madrid" tactics analysis. Narration ends 125.64 s + 2 s tail (scenes.json). -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="127.64" data-width="1080" data-height="1920">
+    <!-- "Arsenal 2-4 Real Madrid" tactics analysis.
+         0.0-0.8 s: cover. Everything after it (film, narration, sound) starts at 0.8 s:
+         narration ends at 0.8 + 125.64 s, plus a 2 s tail. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="128.44" data-width="1080" data-height="1920">
       <!-- the whole film is drawn into #stage by js/film.js and js/scenes/ -->
-      <div id="stage" class="clip" data-start="0" data-duration="127.64" data-track-index="0"></div>
+      <div id="stage" class="clip" data-start="0" data-duration="128.44" data-track-index="0"></div>
 
-      <!-- scene markers (times from scenes.json); all nine scenes are built -->
-      <div id="s1" class="clip" data-start="0" data-duration="12.86" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s2" class="clip" data-start="12.86" data-duration="11.8" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s3" class="clip" data-start="24.66" data-duration="12.82" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s4" class="clip" data-start="37.48" data-duration="19.82" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s5" class="clip" data-start="57.3" data-duration="12.76" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s6" class="clip" data-start="70.06" data-duration="20.82" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s7" class="clip" data-start="90.88" data-duration="10.84" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s8" class="clip" data-start="101.72" data-duration="16.76" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s9" class="clip" data-start="118.48" data-duration="9.16" data-track-index="1" data-track-kind="graphics"></div>
+      <!-- cover: blurred table from scene 1, the title pops in -->
+      <div id="cover" class="clip" data-start="0" data-duration="0.8" data-track-index="3" data-track-kind="graphics">
+        <img class="bg" src="assets/img/cover_bg.jpg" alt="" />
+        <div class="shade"></div>
+        <div class="pill" id="cover-pill">ARSENAL 2-4 REAL MADRID</div>
+        <div class="title" id="cover-title">
+          <div id="cover-l1">DIBONGKAR</div>
+          <div id="cover-l2">DALAM <span class="w">4 MENIT!</span></div>
+        </div>
+      </div>
 
-      <!-- narration (source file, read only) -->
-      <audio id="narasi" src="narasi.wav" data-start="0" data-duration="127.64" data-track-index="2" data-volume="1"></audio>
+      <!-- scene markers (scenes.json + 0.8 s cover) -->
+      <div id="s1" class="clip" data-start="0.8" data-duration="12.86" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s2" class="clip" data-start="13.66" data-duration="11.8" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s3" class="clip" data-start="25.46" data-duration="12.82" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s4" class="clip" data-start="38.28" data-duration="19.82" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s5" class="clip" data-start="58.1" data-duration="12.76" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s6" class="clip" data-start="70.86" data-duration="20.82" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s7" class="clip" data-start="91.68" data-duration="10.84" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s8" class="clip" data-start="102.52" data-duration="16.76" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s9" class="clip" data-start="119.28" data-duration="9.16" data-track-index="1" data-track-kind="graphics"></div>
+
+      <!-- full mix: narration + ducked music + crowd + sound effects, -14 LUFS (tools/build_audio.py) -->
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="128.44" data-track-index="2" data-volume="1"></audio>
     </div>
     <script src="js/components.js"></script>
+    <script src="js/captions-data.js"></script>
     <script src="js/scenes/s01.js"></script>
     <script src="js/scenes/s02.js"></script>
     <script src="js/scenes/s03.js"></script>
@@ -50,8 +64,22 @@
     <script src="js/scenes/s09.js"></script>
     <script src="js/film.js"></script>
     <script>
+      const COVER = 0.8;
+      const master = gsap.timeline({ paused: true });
+      // cover: background eases in, pill drops, title pops (tilted -4 deg)
+      gsap.set("#cover-pill", { xPercent: -50 });
+      gsap.set("#cover-title", { rotation: -4 });
+      master.fromTo("#cover .bg", { scale: 1.08 }, { scale: 1.02, duration: COVER, ease: "none" }, 0);
+      master.fromTo("#cover-pill", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 0);
+      master.fromTo("#cover-l1", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, 0.08);
+      master.fromTo("#cover-l2", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, 0.2);
+      // the film runs on its own (unpaused) child timeline, 0.8 s later
+      const film = startFilm(document.getElementById("stage"));
+      film.paused(false);
+      master.add(film, COVER);
+      master.to({}, { duration: 128.44 }, 0);
       window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = startFilm(document.getElementById("stage"));
+      window.__timelines["main"] = master;
     </script>
   </body>
 </html>

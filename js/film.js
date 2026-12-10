@@ -92,6 +92,7 @@
     const rw = FX.rewind(root);
     FX.vignette(root);
     FX.brandPill(root);
+    FX.captions(root, tl, window.CAPTIONS);
     const follow = FX.followCard(root);
 
     const ctx = { tl, T, world, ars, rma, ball, tag, bug, gtl, big, goal, rw, vs, line, call, alert, sub, facts, ask, cmt };

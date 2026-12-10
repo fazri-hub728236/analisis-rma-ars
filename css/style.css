@@ -852,3 +852,78 @@ body {
   font: 400 44px/1 var(--font-title);
   color: #fff;
 }
+
+/* narration captions, under the brand pill */
+.caps {
+  position: absolute;
+  height: 170px;
+  pointer-events: none;
+}
+.caps .cap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  transform-origin: 0 50%;
+  font: 700 66px/1.15 var(--font-text);
+  color: #fff;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 2px 3px rgba(0, 0, 0, 0.9);
+}
+.caps .k-name {
+  color: #2ec4f1;
+}
+.caps .k-num {
+  color: #f4c542;
+}
+
+/* cover */
+#cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #04070f;
+}
+#cover .bg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+}
+#cover .shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(900px 1000px at 50% 40%, rgba(4, 7, 15, 0), rgba(4, 7, 15, 0.55));
+}
+#cover .pill {
+  position: absolute;
+  left: 50%;
+  top: 470px;
+  padding: 16px 34px 12px;
+  border-radius: 999px;
+  background: #e63946;
+  font: 400 46px/1 var(--font-title);
+  color: #fff;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+#cover .title {
+  position: absolute;
+  left: 60px;
+  right: 180px;
+  top: 600px;
+  text-align: center;
+}
+#cover .title div {
+  font: 400 112px/1.08 var(--font-title);
+  white-space: nowrap;
+  color: #ffd23f;
+  -webkit-text-stroke: 14px #4a2208;
+  paint-order: stroke fill;
+  text-shadow: 0 16px 0 rgba(20, 8, 0, 0.75), 0 24px 40px rgba(0, 0, 0, 0.6);
+}
+#cover .title #cover-l1 {
+  font-size: 150px;
+}
+#cover .title .w {
+  color: #fff;
+}

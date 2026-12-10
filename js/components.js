@@ -716,6 +716,27 @@
     return C;
   }
 
+  // ------------------------------------------------------------------ 2D: narration captions
+
+  /**
+   * Word-group captions under the brand pill. data: [{ t0, t1, w: [[text, kind]] }] with kind
+   * "name" (cyan), "num" (gold) or "" (white). Times are on tl (narration time).
+   */
+  function captions(parent, tl, data, opts) {
+    const o = Object.assign({ left: 90, top: 1296, width: 800 }, opts);
+    const box = H("div", { class: "caps", style: `left:${o.left}px;top:${o.top}px;width:${o.width}px` }, parent);
+    (data || []).forEach((g) => {
+      const el = H("div", { class: "cap", style: "opacity:0" }, box);
+      g.w.forEach(([text, k], i) => {
+        if (i) el.appendChild(document.createTextNode(" "));
+        H("span", { class: k ? "k-" + k : "", text }, el);
+      });
+      tl.fromTo(el, { opacity: 0, y: 14, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "back.out(1.6)" }, g.t0);
+      tl.to(el, { opacity: 0, duration: 0.08 }, Math.max(g.t0 + 0.2, g.t1 - 0.08));
+    });
+    return { el: box };
+  }
+
   // ------------------------------------------------------------------ 2D: position tag
 
   /** Small "ilustrasi posisi" tag in a screen corner. */
@@ -1094,5 +1115,5 @@
     return G;
   }
 
-  window.FX = { room, vignette, table, scoreBug, goalTimeline, chapterCard, vsSplit, goalFlash, posTag, brandPill, bigText, rewind, followCard, alertWord, callout, sentence, subCard, factDeck, commentPrompt, curve, rng, K };
+  window.FX = { room, vignette, table, scoreBug, goalTimeline, chapterCard, vsSplit, goalFlash, posTag, brandPill, bigText, rewind, followCard, alertWord, callout, sentence, subCard, factDeck, commentPrompt, captions, curve, rng, K };
 })();
