@@ -714,18 +714,33 @@
     const R = H("div", { class: "half rma", style: "clip-path:polygon(60% 0, 100% 0, 100% 100%, 40% 100%)" }, v);
     const seam = H("div", { class: "seam" }, v);
     gsap.set(seam, { rotation: (Math.atan2(0.2 * 1080, 1920) * 180) / Math.PI });
-    const label = H("div", { class: "label" }, v);
+    // everything readable sits in one box so it can shrink away together
+    const box = H("div", { class: "box" }, v);
+    const label = H("div", { class: "label" }, box);
     const lab = H("span", { text: "" }, label);
-    const na = H("div", { class: "num ars", text: "0", style: "left:40px;width:430px;color:#fff;text-shadow:0 14px 40px rgba(80,0,10,0.5)" }, v);
-    const nr = H("div", { class: "num", text: "0", style: "left:520px;width:380px;color:#0B1426" }, v);
-    H("div", { class: "team", text: "ARSENAL", style: "left:40px;width:430px;color:#fff;top:930px" }, v);
-    H("div", { class: "team", text: "MADRID", style: "left:520px;width:380px;color:#0B1426;top:930px" }, v);
-    const badge = H("div", { class: "badge", text: "VS", style: "top:1090px" }, v);
+    const na = H("div", { class: "num ars", style: "left:40px;width:430px;color:#fff;text-shadow:0 14px 40px rgba(80,0,10,0.5)" }, box);
+    const nr = H("div", { class: "num", style: "left:520px;width:380px;color:#0B1426" }, box);
+    const ca = H("span", { text: "0" }, na);
+    const sa = H("span", { class: "suf", text: "" }, na);
+    const cr = H("span", { text: "0" }, nr);
+    const sr = H("span", { class: "suf", text: "" }, nr);
+    H("div", { class: "team", text: "ARSENAL", style: "left:40px;width:430px;color:#fff;top:960px" }, box);
+    H("div", { class: "team", text: "MADRID", style: "left:520px;width:380px;color:#0B1426;top:960px" }, box);
+    const badge = H("div", { class: "badge", text: "VS", style: "top:1110px" }, box);
     const V = { el: v };
+    // s: { label, ars, rma, suf, win: "ars" | "rma" | null } — the side that wins glows, the other dims
     const count = (tl, t, s) => {
-      tl.fromTo(na, { innerText: 0 }, { innerText: s.ars, snap: { innerText: 1 }, duration: 0.9, ease: "power2.out", immediateRender: false }, t);
-      tl.fromTo(nr, { innerText: 0 }, { innerText: s.rma, snap: { innerText: 1 }, duration: 0.9, ease: "power2.out", immediateRender: false }, t);
+      tl.set([sa, sr], { innerText: s.suf || "" }, t);
+      tl.set([na, nr], { fontSize: s.suf ? "220px" : "300px" }, t); // keep "50%" clear of the seam
+      tl.fromTo(ca, { innerText: 0 }, { innerText: s.ars, snap: { innerText: 1 }, duration: 0.9, ease: "power2.out", immediateRender: false }, t);
+      tl.fromTo(cr, { innerText: 0 }, { innerText: s.rma, snap: { innerText: 1 }, duration: 0.9, ease: "power2.out", immediateRender: false }, t);
       tl.fromTo([na, nr], { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, t);
+      const lit = (side) => (s.win == null ? 1 : s.win === side ? 1.12 : 0.62);
+      tl.to(L, { filter: `brightness(${lit("ars")}) saturate(${lit("ars")})`, duration: 0.5 }, t + 0.6);
+      tl.to(R, { filter: `brightness(${lit("rma")})`, duration: 0.5 }, t + 0.6);
+      tl.to(na, { opacity: s.win === "rma" ? 0.7 : 1, duration: 0.5 }, t + 0.6);
+      tl.to(nr, { opacity: s.win === "ars" ? 0.7 : 1, duration: 0.5 }, t + 0.6);
+      if (s.win) tl.fromTo(s.win === "ars" ? na : nr, { scale: 1 }, { keyframes: [{ scale: 1.12, duration: 0.18 }, { scale: 1, duration: 0.3 }] , immediateRender: false }, t + 0.9);
     };
     V.show = function (tl, t, s) {
       tl.set(v, { opacity: 1 }, t);
@@ -745,14 +760,88 @@
       count(tl, t + 0.2, s);
       return V;
     };
+    /** Numbers shrink off to the side and the colours sink back, leaving room for a sentence. */
+    V.shrink = function (tl, t) {
+      tl.to(box, { scale: 0.34, x: -330, y: -470, opacity: 0.55, duration: 0.6, ease: "power3.inOut" }, t);
+      tl.to([L, R], { filter: "brightness(0.32) saturate(0.6)", duration: 0.6 }, t);
+      tl.to(seam, { opacity: 0.25, duration: 0.6 }, t);
+      return V;
+    };
     V.hide = function (tl, t) {
       tl.to(L, { xPercent: -100, duration: 0.4, ease: "power3.in" }, t);
       tl.to(R, { xPercent: 100, duration: 0.4, ease: "power3.in" }, t);
-      tl.to([seam, badge, label, na, nr, v.querySelectorAll(".team")], { opacity: 0, duration: 0.25 }, t);
+      tl.to([seam, box], { opacity: 0, duration: 0.25 }, t);
       tl.set(v, { opacity: 0 }, t + 0.4);
       return V;
     };
     return V;
+  }
+
+  // ------------------------------------------------------------------ 2D: alert word
+
+  /** Screen dims a little and one big word shakes in ("JEBAKAN"). */
+  function alertWord(parent, opts) {
+    const o = Object.assign({ top: 620, color: "#E63946" }, opts);
+    const dim = H("div", { class: "dim", style: "opacity:0" }, parent);
+    const w = H("div", { class: "alert", style: `top:${o.top}px;color:${o.color};opacity:0` }, parent);
+    const A = { el: w };
+    A.show = function (tl, t, text, dur) {
+      const d = dur || 1.2;
+      tl.set(w, { innerText: text }, t);
+      tl.to(dim, { opacity: 1, duration: 0.25 }, t);
+      tl.fromTo(w, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, t);
+      const rnd = rng(41);
+      const kf = [];
+      for (let i = 0; i < 9; i++) kf.push({ x: (rnd() - 0.5) * 34, rotation: (rnd() - 0.5) * 5, duration: 0.045 });
+      kf.push({ x: 0, rotation: 0, duration: 0.06 });
+      tl.to(w, { keyframes: kf }, t + 0.25);
+      tl.to(w, { opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in" }, t + d);
+      tl.to(dim, { opacity: 0, duration: 0.35 }, t + d);
+      return A;
+    };
+    return A;
+  }
+
+  // ------------------------------------------------------------------ 2D: callout
+
+  /** A short, sharp label in screen space ("ASSIST: CORNER ARSENAL"). */
+  function callout(parent, opts) {
+    const o = Object.assign({ left: 90, top: 420 }, opts);
+    const c = H("div", { class: "callout", style: `left:${o.left}px;top:${o.top}px;opacity:0` }, parent);
+    const C = { el: c };
+    C.show = function (tl, t, text) {
+      tl.set(c, { innerText: text }, t);
+      tl.fromTo(c, { opacity: 0, x: -40, rotation: -6 }, { opacity: 1, x: 0, rotation: -3, duration: 0.45, ease: "back.out(2)" }, t);
+      return C;
+    };
+    C.hide = function (tl, t) {
+      tl.to(c, { opacity: 0, duration: 0.3 }, t);
+      return C;
+    };
+    return C;
+  }
+
+  // ------------------------------------------------------------------ 2D: big sentence
+
+  /** A sentence set large in the middle; lines: [{ text, color }]. Each line pops in on its own time. */
+  function sentence(parent, opts) {
+    const o = Object.assign({ top: 560 }, opts);
+    const box = H("div", { class: "sentence", style: `top:${o.top}px` }, parent);
+    const S2 = { el: box, lines: [] };
+    S2.add = function (text, color) {
+      const l = H("div", { class: "ln", text, style: `color:${color || "#fff"};opacity:0` }, box);
+      S2.lines.push(l);
+      return S2;
+    };
+    S2.pop = function (tl, t, i) {
+      tl.fromTo(S2.lines[i], { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, t);
+      return S2;
+    };
+    S2.glow = function (tl, t, i) {
+      tl.fromTo(S2.lines[i], { scale: 1.12, textShadow: "0 0 70px rgba(46,196,241,1)" }, { scale: 1, textShadow: "0 0 34px rgba(46,196,241,0.7)", duration: 0.6, ease: "power2.out", immediateRender: false }, t);
+      return S2;
+    };
+    return S2;
   }
 
   // ------------------------------------------------------------------ 2D: GOL flash
@@ -785,5 +874,5 @@
     return G;
   }
 
-  window.FX = { room, vignette, table, scoreBug, goalTimeline, chapterCard, vsSplit, goalFlash, posTag, brandPill, bigText, rewind, followCard, curve, rng, K };
+  window.FX = { room, vignette, table, scoreBug, goalTimeline, chapterCard, vsSplit, goalFlash, posTag, brandPill, bigText, rewind, followCard, alertWord, callout, sentence, curve, rng, K };
 })();

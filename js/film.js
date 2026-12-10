@@ -80,13 +80,17 @@
       ],
     });
     const big = FX.bigText(root);
+    const vs = FX.vsSplit(root);
+    const line = FX.sentence(root);
+    const call = FX.callout(root);
+    const alert = FX.alertWord(root);
     const goal = FX.goalFlash(root);
     const rw = FX.rewind(root);
     FX.vignette(root);
     FX.brandPill(root);
     const follow = FX.followCard(root);
 
-    const ctx = { tl, T, world, ars, rma, ball, tag, bug, gtl, big, goal, rw };
+    const ctx = { tl, T, world, ars, rma, ball, tag, bug, gtl, big, goal, rw, vs, line, call, alert };
     for (const n of Object.keys(window.SCENES || {}).sort((a, b) => a - b)) window.SCENES[n](ctx);
 
     // scene 9: end card after the narration
