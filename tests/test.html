@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+      }
+      /* stand-in for the narration captions (lower third), to judge spacing */
+      .capzone {
+        position: absolute;
+        left: 90px;
+        width: 810px;
+        top: 1290px;
+        height: 150px;
+        border: 2px dashed rgba(255, 255, 255, 0.22);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 700 22px/1 "Inter Local", sans-serif;
+        letter-spacing: 0.1em;
+        color: rgba(255, 255, 255, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Component showcase for the miniature tactics table, one 24 s run. -->
+    <div id="root" data-composition-id="test" data-start="0" data-duration="24" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="24" data-track-index="0"></div>
+    </div>
+    <script src="../js/components.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const stage = document.getElementById("stage");
+      const DUR = 24;
+
+      FX.room(stage, { tl, dur: DUR });
+      const T = FX.table(stage, { cam: { x: 34, y: 54, zoom: 0.74, tilt: 55, spin: 0 } });
+      const tag = FX.posTag(stage);
+      const bug = FX.scoreBug(stage);
+      const gtl = FX.goalTimeline(stage, {
+        goals: [
+          { min: 2, team: "rma" },
+          { min: 4, team: "rma" },
+          { min: 13, team: "ars" },
+          { min: 19, team: "rma" },
+          { min: 38, team: "ars" },
+          { min: 48, label: "45+3'", team: "rma" },
+        ],
+      });
+      const cap = document.createElement("div");
+      cap.className = "capzone";
+      cap.textContent = "ZONA CAPTION NARASI";
+      stage.appendChild(cap);
+
+      // ---- 0–1.5: the table fades up, camera settles from higher
+      T.show(tl, 0.1, 1.0);
+      T.camera(tl, 0, { tilt: 40, zoom: 0.62 }, 0); // start a little higher
+      T.camera(tl, 0.1, { tilt: 55, zoom: 0.74 }, 1.6, "power3.out");
+      bug.show(tl, 0.6);
+      gtl.show(tl, 0.7, 0);
+      tag.show(tl, 1.0);
+
+      // ---- pieces (Madrid attack the top goal)
+      const ars = [
+        [41, "Declan Rice", 30, 40],
+        [6, "Gabriel", 27, 18],
+        [5, "Hincapié", 43, 19],
+        [8, "Ødegaard", 22, 56],
+        [14, "Gyökeres", 36, 70],
+      ].map(([num, name, x, y]) => T.piece({ team: "ars", num, name, x, y }));
+      const rma = [
+        [10, "Mbappé", 17, 34],
+        [8, "Valverde", 50, 64],
+        [6, "Camavinga", 44, 56],
+        [5, "Bellingham", 52, 40],
+      ].map(([num, name, x, y]) => T.piece({ team: "rma", num, name, x, y }));
+      [...ars, ...rma].forEach((p, i) => p.appear(tl, 1.0 + i * 0.08));
+
+      // ---- 2.4: Rice slips (tergelincir)
+      ars[0].say(tl, 2.2, 1.6);
+      ars[0].slip(tl, 2.5, 3);
+
+      // ---- 3.6: camera dolly in and follows the play
+      T.camera(tl, 3.6, { x: 36, y: 40, zoom: 1.05, spin: -6 }, 1.4);
+      const ball = T.ball({ x: 50, y: 64 });
+      ball.show(tl, 3.8);
+      rma[1].say(tl, 4.0, 1.4);
+      const pass = T.arrow("pass", [[50, 64], [42, 46], [31, 30]]);
+      pass.draw(tl, 4.4, 0.6);
+      ball.along(tl, 4.5, 0.7, [[50, 64], [42, 46], [31, 30]]);
+      const run = T.arrow("run", [[44, 56], [38, 44], [31, 31]]);
+      run.draw(tl, 4.3, 0.9);
+      rma[2].say(tl, 4.4, 1.6);
+      rma[2].along(tl, 4.4, 1.2, [[44, 56], [38, 44], [31, 31]]);
+      T.camera(tl, 5.2, { x: 32, y: 24, zoom: 1.25, spin: -10 }, 1.0);
+
+      // ---- 6.0: shot with lightning, defender falls (terjatuh)
+      const shot = T.arrow("shot", [[31, 30], [32.5, 0.4]], { seed: 21 });
+      shot.draw(tl, 6.0, 0.3);
+      ball.along(tl, 6.0, 0.3, [[31, 30], [32.5, 0.4]], { ease: "power2.in" });
+      ars[1].fall(tl, 6.05, -1);
+      rma[0].hop(tl, 6.5);
+
+      // ---- 6.5: GOL + score + timeline marker
+      const goal = FX.goalFlash(stage);
+      goal.play(tl, 6.45, { team: "rma", who: "Camavinga", dur: 1.5 });
+      bug.set(tl, 6.7, { rma: 1 });
+      gtl.goal(tl, 6.9, 0);
+
+      // ---- 8.2: camera pulls back, turns
+      [pass, run, shot].forEach((a) => a.hide(tl, 8.1));
+      ars[1].standUp(tl, 8.4);
+      T.camera(tl, 8.2, { x: 34, y: 52, zoom: 0.8, spin: 6 }, 1.6);
+      gtl.goal(tl, 9.0, 1);
+      bug.set(tl, 9.1, { rma: 2 });
+
+      // ---- 10.3: KUNCI 1 chapter card
+      const ch = FX.chapterCard(stage, { n: 1, title: "CORNER PENDEK", sub: "Bola hilang, Madrid serang balik dalam hitungan detik" });
+      ch.show(tl, 10.3);
+      ch.hide(tl, 12.6);
+
+      // ---- 13.2: VS split for the stats
+      const vs = FX.vsSplit(stage);
+      vs.show(tl, 13.2, { label: "TEMBAKAN", ars: 17, rma: 11 });
+      vs.next(tl, 15.2, { label: "TEPAT SASARAN", ars: 3, rma: 6 });
+      vs.next(tl, 17.0, { label: "DUEL MENANG", ars: 22, rma: 43 });
+      vs.hide(tl, 19.0);
+
+      // ---- 19.4: rest of the goal timeline
+      gtl.goal(tl, 19.6, 2);
+      gtl.goal(tl, 20.2, 3);
+      gtl.goal(tl, 20.8, 4);
+      gtl.goal(tl, 21.4, 5);
+      bug.set(tl, 21.6, { ars: 2, rma: 4 });
+      T.camera(tl, 19.4, { x: 34, y: 60, zoom: 0.7, spin: 0, tilt: 60 }, 3.0);
+
+      FX.vignette(stage);
+      tl.to({}, { duration: DUR }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["test"] = tl;
+    </script>
+  </body>
+</html>
