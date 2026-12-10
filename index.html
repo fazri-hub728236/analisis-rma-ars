@@ -44,16 +44,16 @@
     </style>
   </head>
   <body>
-    <!-- 125.76 s of narration + 2 s tail -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="127.76" data-width="1080" data-height="1920">
-      <h1 id="title" class="clip" data-start="0" data-duration="127.76" data-track-index="0">ARSENAL 2-4 REAL MADRID</h1>
+    <!-- narration ends 125.64 s + 2 s tail (scenes.json) -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="127.64" data-width="1080" data-height="1920">
+      <h1 id="title" class="clip" data-start="0" data-duration="127.64" data-track-index="0">ARSENAL 2-4 REAL MADRID</h1>
 
       <!-- narration (source file, read only) -->
-      <audio id="narasi" src="narasi.wav" data-start="0" data-duration="127.76" data-track-index="2" data-volume="1"></audio>
+      <audio id="narasi" src="narasi.wav" data-start="0" data-duration="127.64" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 127.76 }, 0);
+      tl.to({}, { duration: 127.64 }, 0);
       window.__timelines["main"] = tl;
     </script>
   </body>

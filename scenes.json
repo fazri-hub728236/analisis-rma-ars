@@ -1,0 +1,68 @@
+{
+ "total_duration": 127.64,
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 12.86,
+   "duration": 12.86,
+   "first_sentence": "Arsenal, juara Premier League."
+  },
+  {
+   "id": 2,
+   "start": 12.86,
+   "end": 24.66,
+   "duration": 11.8,
+   "first_sentence": "Detik ke delapan puluh tiga."
+  },
+  {
+   "id": 3,
+   "start": 24.66,
+   "end": 37.48,
+   "duration": 12.82,
+   "first_sentence": "Belum sempat bernapas, menit keempat."
+  },
+  {
+   "id": 4,
+   "start": 37.48,
+   "end": 57.3,
+   "duration": 19.82,
+   "first_sentence": "Arsenal sempat bangkit."
+  },
+  {
+   "id": 5,
+   "start": 57.3,
+   "end": 70.06,
+   "duration": 12.76,
+   "first_sentence": "Gyökeres membalas lewat sundulan dari corner Declan Rice."
+  },
+  {
+   "id": 6,
+   "start": 70.06,
+   "end": 90.88,
+   "duration": 20.82,
+   "first_sentence": "Sekarang lihat angkanya."
+  },
+  {
+   "id": 7,
+   "start": 90.88,
+   "end": 101.72,
+   "duration": 10.84,
+   "first_sentence": "Babak kedua?"
+  },
+  {
+   "id": 8,
+   "start": 101.72,
+   "end": 118.48,
+   "duration": 16.76,
+   "first_sentence": "Hasilnya: kemenangan pertama Real Madrid atas Arsenal dalam sejarah pertemuan resmi."
+  },
+  {
+   "id": 9,
+   "start": 118.48,
+   "end": 127.64,
+   "duration": 9.16,
+   "first_sentence": "Satu pertanyaan untukmu: kalau kamu jadi Arteta, apa yang kamu ubah setelah tertinggal dua gol di menit keempat?"
+  }
+ ]
+}

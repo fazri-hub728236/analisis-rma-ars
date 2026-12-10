@@ -1,0 +1,1677 @@
+{
+ "source": "narasi.wav",
+ "model": "faster-whisper small (id)",
+ "spelling": "naskah.txt",
+ "audio_duration": 125.76,
+ "narration_end": 125.64,
+ "words": [
+  {
+   "text": "Arsenal,",
+   "start": 0.0,
+   "end": 0.22,
+   "scene": 1
+  },
+  {
+   "text": "juara",
+   "start": 0.22,
+   "end": 1.4,
+   "scene": 1
+  },
+  {
+   "text": "Premier",
+   "start": 1.4,
+   "end": 1.7,
+   "scene": 1
+  },
+  {
+   "text": "League.",
+   "start": 1.7,
+   "end": 2.04,
+   "scene": 1
+  },
+  {
+   "text": "Main",
+   "start": 2.3,
+   "end": 2.64,
+   "scene": 1
+  },
+  {
+   "text": "di",
+   "start": 2.64,
+   "end": 2.8,
+   "scene": 1
+  },
+  {
+   "text": "kandang",
+   "start": 2.8,
+   "end": 2.92,
+   "scene": 1
+  },
+  {
+   "text": "sendiri.",
+   "start": 2.92,
+   "end": 3.34,
+   "scene": 1
+  },
+  {
+   "text": "Tapi",
+   "start": 3.82,
+   "end": 4.16,
+   "scene": 1
+  },
+  {
+   "text": "baru",
+   "start": 4.16,
+   "end": 4.36,
+   "scene": 1
+  },
+  {
+   "text": "empat",
+   "start": 4.36,
+   "end": 4.66,
+   "scene": 1
+  },
+  {
+   "text": "menit...",
+   "start": 4.66,
+   "end": 5.08,
+   "scene": 1
+  },
+  {
+   "text": "mereka",
+   "start": 5.34,
+   "end": 5.5,
+   "scene": 1
+  },
+  {
+   "text": "sudah",
+   "start": 5.5,
+   "end": 5.68,
+   "scene": 1
+  },
+  {
+   "text": "tertinggal",
+   "start": 5.68,
+   "end": 6.16,
+   "scene": 1
+  },
+  {
+   "text": "dua",
+   "start": 6.16,
+   "end": 6.58,
+   "scene": 1
+  },
+  {
+   "text": "gol.",
+   "start": 6.58,
+   "end": 6.98,
+   "scene": 1
+  },
+  {
+   "text": "Ini",
+   "start": 7.68,
+   "end": 7.94,
+   "scene": 1
+  },
+  {
+   "text": "cara",
+   "start": 7.94,
+   "end": 8.22,
+   "scene": 1
+  },
+  {
+   "text": "Real",
+   "start": 8.22,
+   "end": 8.54,
+   "scene": 1
+  },
+  {
+   "text": "Madrid",
+   "start": 8.54,
+   "end": 8.88,
+   "scene": 1
+  },
+  {
+   "text": "membongkar",
+   "start": 8.88,
+   "end": 9.42,
+   "scene": 1
+  },
+  {
+   "text": "Arsenal,",
+   "start": 9.42,
+   "end": 9.8,
+   "scene": 1
+  },
+  {
+   "text": "empat-dua,",
+   "start": 9.8,
+   "end": 10.66,
+   "scene": 1
+  },
+  {
+   "text": "hanya",
+   "start": 10.66,
+   "end": 11.3,
+   "scene": 1
+  },
+  {
+   "text": "dalam",
+   "start": 11.3,
+   "end": 11.54,
+   "scene": 1
+  },
+  {
+   "text": "satu",
+   "start": 11.54,
+   "end": 11.78,
+   "scene": 1
+  },
+  {
+   "text": "babak.",
+   "start": 11.78,
+   "end": 12.1,
+   "scene": 1
+  },
+  {
+   "text": "Detik",
+   "start": 12.86,
+   "end": 13.4,
+   "scene": 2
+  },
+  {
+   "text": "ke",
+   "start": 13.4,
+   "end": 13.54,
+   "scene": 2
+  },
+  {
+   "text": "delapan",
+   "start": 13.54,
+   "end": 13.75,
+   "scene": 2
+  },
+  {
+   "text": "puluh",
+   "start": 13.75,
+   "end": 13.9,
+   "scene": 2
+  },
+  {
+   "text": "tiga.",
+   "start": 13.9,
+   "end": 14.02,
+   "scene": 2
+  },
+  {
+   "text": "Declan",
+   "start": 14.84,
+   "end": 15.1,
+   "scene": 2
+  },
+  {
+   "text": "Rice",
+   "start": 15.1,
+   "end": 15.26,
+   "scene": 2
+  },
+  {
+   "text": "tergelincir.",
+   "start": 15.26,
+   "end": 15.8,
+   "scene": 2
+  },
+  {
+   "text": "Satu",
+   "start": 16.22,
+   "end": 16.78,
+   "scene": 2
+  },
+  {
+   "text": "kesalahan",
+   "start": 16.78,
+   "end": 17.22,
+   "scene": 2
+  },
+  {
+   "text": "kecil...",
+   "start": 17.22,
+   "end": 17.52,
+   "scene": 2
+  },
+  {
+   "text": "dan",
+   "start": 17.94,
+   "end": 17.99,
+   "scene": 2
+  },
+  {
+   "text": "Madrid",
+   "start": 17.98,
+   "end": 18.38,
+   "scene": 2
+  },
+  {
+   "text": "langsung",
+   "start": 18.38,
+   "end": 19.22,
+   "scene": 2
+  },
+  {
+   "text": "menghukum.",
+   "start": 19.22,
+   "end": 19.7,
+   "scene": 2
+  },
+  {
+   "text": "Diomande",
+   "start": 20.34,
+   "end": 20.8,
+   "scene": 2
+  },
+  {
+   "text": "mengirim",
+   "start": 20.8,
+   "end": 21.06,
+   "scene": 2
+  },
+  {
+   "text": "bola,",
+   "start": 21.06,
+   "end": 21.32,
+   "scene": 2
+  },
+  {
+   "text": "Mbappé",
+   "start": 21.8,
+   "end": 22.22,
+   "scene": 2
+  },
+  {
+   "text": "menyelesaikan.",
+   "start": 22.22,
+   "end": 22.88,
+   "scene": 2
+  },
+  {
+   "text": "Satu-nol.",
+   "start": 23.52,
+   "end": 24.02,
+   "scene": 2
+  },
+  {
+   "text": "Belum",
+   "start": 24.66,
+   "end": 24.98,
+   "scene": 3
+  },
+  {
+   "text": "sempat",
+   "start": 24.98,
+   "end": 25.2,
+   "scene": 3
+  },
+  {
+   "text": "bernapas,",
+   "start": 25.2,
+   "end": 25.62,
+   "scene": 3
+  },
+  {
+   "text": "menit",
+   "start": 25.98,
+   "end": 26.24,
+   "scene": 3
+  },
+  {
+   "text": "keempat.",
+   "start": 26.24,
+   "end": 26.6,
+   "scene": 3
+  },
+  {
+   "text": "Valverde",
+   "start": 27.04,
+   "end": 27.54,
+   "scene": 3
+  },
+  {
+   "text": "melepaskan",
+   "start": 27.54,
+   "end": 28.06,
+   "scene": 3
+  },
+  {
+   "text": "umpan",
+   "start": 28.06,
+   "end": 28.52,
+   "scene": 3
+  },
+  {
+   "text": "panjang,",
+   "start": 28.52,
+   "end": 28.94,
+   "scene": 3
+  },
+  {
+   "text": "Camavinga",
+   "start": 28.94,
+   "end": 29.94,
+   "scene": 3
+  },
+  {
+   "text": "berlari",
+   "start": 29.94,
+   "end": 30.52,
+   "scene": 3
+  },
+  {
+   "text": "menembus",
+   "start": 30.52,
+   "end": 30.84,
+   "scene": 3
+  },
+  {
+   "text": "pertahanan,",
+   "start": 30.84,
+   "end": 31.5,
+   "scene": 3
+  },
+  {
+   "text": "dan",
+   "start": 31.5,
+   "end": 31.74,
+   "scene": 3
+  },
+  {
+   "text": "Diomande",
+   "start": 31.74,
+   "end": 32.14,
+   "scene": 3
+  },
+  {
+   "text": "mencetak",
+   "start": 32.14,
+   "end": 32.58,
+   "scene": 3
+  },
+  {
+   "text": "gol.",
+   "start": 32.58,
+   "end": 32.92,
+   "scene": 3
+  },
+  {
+   "text": "Dua-nol...",
+   "start": 33.58,
+   "end": 34.24,
+   "scene": 3
+  },
+  {
+   "text": "dan",
+   "start": 34.7,
+   "end": 35.0,
+   "scene": 3
+  },
+  {
+   "text": "pertandingan",
+   "start": 35.0,
+   "end": 35.52,
+   "scene": 3
+  },
+  {
+   "text": "baru",
+   "start": 35.52,
+   "end": 35.7,
+   "scene": 3
+  },
+  {
+   "text": "berjalan",
+   "start": 35.7,
+   "end": 36.04,
+   "scene": 3
+  },
+  {
+   "text": "empat",
+   "start": 36.04,
+   "end": 36.28,
+   "scene": 3
+  },
+  {
+   "text": "menit.",
+   "start": 36.28,
+   "end": 37.04,
+   "scene": 3
+  },
+  {
+   "text": "Arsenal",
+   "start": 37.48,
+   "end": 37.96,
+   "scene": 4
+  },
+  {
+   "text": "sempat",
+   "start": 37.96,
+   "end": 38.5,
+   "scene": 4
+  },
+  {
+   "text": "bangkit.",
+   "start": 38.5,
+   "end": 38.84,
+   "scene": 4
+  },
+  {
+   "text": "Ødegaard",
+   "start": 39.2,
+   "end": 39.64,
+   "scene": 4
+  },
+  {
+   "text": "memperkecil",
+   "start": 39.64,
+   "end": 40.02,
+   "scene": 4
+  },
+  {
+   "text": "skor",
+   "start": 40.02,
+   "end": 40.28,
+   "scene": 4
+  },
+  {
+   "text": "di",
+   "start": 40.28,
+   "end": 40.44,
+   "scene": 4
+  },
+  {
+   "text": "menit",
+   "start": 40.44,
+   "end": 40.62,
+   "scene": 4
+  },
+  {
+   "text": "tiga",
+   "start": 40.62,
+   "end": 40.762,
+   "scene": 4
+  },
+  {
+   "text": "belas.",
+   "start": 40.762,
+   "end": 40.94,
+   "scene": 4
+  },
+  {
+   "text": "Tapi",
+   "start": 41.74,
+   "end": 42.12,
+   "scene": 4
+  },
+  {
+   "text": "di",
+   "start": 42.12,
+   "end": 42.209,
+   "scene": 4
+  },
+  {
+   "text": "sinilah",
+   "start": 42.209,
+   "end": 42.52,
+   "scene": 4
+  },
+  {
+   "text": "jebakannya.",
+   "start": 42.52,
+   "end": 43.0,
+   "scene": 4
+  },
+  {
+   "text": "Arsenal",
+   "start": 43.54,
+   "end": 44.0,
+   "scene": 4
+  },
+  {
+   "text": "mengambil",
+   "start": 44.0,
+   "end": 44.62,
+   "scene": 4
+  },
+  {
+   "text": "corner",
+   "start": 44.62,
+   "end": 44.82,
+   "scene": 4
+  },
+  {
+   "text": "pendek,",
+   "start": 44.82,
+   "end": 45.28,
+   "scene": 4
+  },
+  {
+   "text": "bola",
+   "start": 45.58,
+   "end": 45.72,
+   "scene": 4
+  },
+  {
+   "text": "dihalau,",
+   "start": 45.72,
+   "end": 46.24,
+   "scene": 4
+  },
+  {
+   "text": "dan",
+   "start": 46.52,
+   "end": 46.57,
+   "scene": 4
+  },
+  {
+   "text": "dalam",
+   "start": 46.54,
+   "end": 46.78,
+   "scene": 4
+  },
+  {
+   "text": "hitungan",
+   "start": 46.78,
+   "end": 47.16,
+   "scene": 4
+  },
+  {
+   "text": "detik",
+   "start": 47.16,
+   "end": 47.38,
+   "scene": 4
+  },
+  {
+   "text": "Valverde",
+   "start": 47.58,
+   "end": 48.14,
+   "scene": 4
+  },
+  {
+   "text": "menemukan",
+   "start": 48.14,
+   "end": 48.76,
+   "scene": 4
+  },
+  {
+   "text": "Mbappé.",
+   "start": 48.76,
+   "end": 49.52,
+   "scene": 4
+  },
+  {
+   "text": "Dua",
+   "start": 49.52,
+   "end": 49.9,
+   "scene": 4
+  },
+  {
+   "text": "sentuhan,",
+   "start": 49.9,
+   "end": 50.3,
+   "scene": 4
+  },
+  {
+   "text": "Konsa",
+   "start": 50.68,
+   "end": 50.98,
+   "scene": 4
+  },
+  {
+   "text": "terjatuh,",
+   "start": 50.98,
+   "end": 51.4,
+   "scene": 4
+  },
+  {
+   "text": "gol!",
+   "start": 51.72,
+   "end": 51.94,
+   "scene": 4
+  },
+  {
+   "text": "Tiga-satu.",
+   "start": 52.48,
+   "end": 53.14,
+   "scene": 4
+  },
+  {
+   "text": "Corner",
+   "start": 53.7,
+   "end": 54.02,
+   "scene": 4
+  },
+  {
+   "text": "Arsenal...",
+   "start": 54.02,
+   "end": 54.48,
+   "scene": 4
+  },
+  {
+   "text": "berubah",
+   "start": 54.48,
+   "end": 55.22,
+   "scene": 4
+  },
+  {
+   "text": "jadi",
+   "start": 55.22,
+   "end": 55.38,
+   "scene": 4
+  },
+  {
+   "text": "assist",
+   "start": 55.38,
+   "end": 55.88,
+   "scene": 4
+  },
+  {
+   "text": "untuk",
+   "start": 55.88,
+   "end": 56.16,
+   "scene": 4
+  },
+  {
+   "text": "Madrid.",
+   "start": 56.16,
+   "end": 56.48,
+   "scene": 4
+  },
+  {
+   "text": "Gyökeres",
+   "start": 57.3,
+   "end": 57.98,
+   "scene": 5
+  },
+  {
+   "text": "membalas",
+   "start": 57.98,
+   "end": 58.42,
+   "scene": 5
+  },
+  {
+   "text": "lewat",
+   "start": 58.42,
+   "end": 58.62,
+   "scene": 5
+  },
+  {
+   "text": "sundulan",
+   "start": 58.62,
+   "end": 58.9,
+   "scene": 5
+  },
+  {
+   "text": "dari",
+   "start": 58.9,
+   "end": 59.1,
+   "scene": 5
+  },
+  {
+   "text": "corner",
+   "start": 59.1,
+   "end": 59.3,
+   "scene": 5
+  },
+  {
+   "text": "Declan",
+   "start": 59.3,
+   "end": 59.68,
+   "scene": 5
+  },
+  {
+   "text": "Rice.",
+   "start": 59.68,
+   "end": 59.9,
+   "scene": 5
+  },
+  {
+   "text": "Tiga-dua.",
+   "start": 60.3,
+   "end": 60.74,
+   "scene": 5
+  },
+  {
+   "text": "Harapan",
+   "start": 61.14,
+   "end": 61.5,
+   "scene": 5
+  },
+  {
+   "text": "hidup",
+   "start": 61.5,
+   "end": 61.7,
+   "scene": 5
+  },
+  {
+   "text": "lagi.",
+   "start": 61.7,
+   "end": 61.94,
+   "scene": 5
+  },
+  {
+   "text": "Tapi",
+   "start": 62.42,
+   "end": 62.74,
+   "scene": 5
+  },
+  {
+   "text": "di",
+   "start": 62.74,
+   "end": 62.88,
+   "scene": 5
+  },
+  {
+   "text": "masa",
+   "start": 62.88,
+   "end": 63.02,
+   "scene": 5
+  },
+  {
+   "text": "tambahan",
+   "start": 63.02,
+   "end": 63.32,
+   "scene": 5
+  },
+  {
+   "text": "babak",
+   "start": 63.32,
+   "end": 63.5,
+   "scene": 5
+  },
+  {
+   "text": "pertama,",
+   "start": 63.5,
+   "end": 63.9,
+   "scene": 5
+  },
+  {
+   "text": "sapuan",
+   "start": 64.34,
+   "end": 64.64,
+   "scene": 5
+  },
+  {
+   "text": "Gabriel",
+   "start": 64.64,
+   "end": 65.1,
+   "scene": 5
+  },
+  {
+   "text": "tidak",
+   "start": 65.1,
+   "end": 65.38,
+   "scene": 5
+  },
+  {
+   "text": "bersih,",
+   "start": 65.38,
+   "end": 65.8,
+   "scene": 5
+  },
+  {
+   "text": "dan",
+   "start": 66.08,
+   "end": 66.28,
+   "scene": 5
+  },
+  {
+   "text": "Bellingham",
+   "start": 66.28,
+   "end": 66.64,
+   "scene": 5
+  },
+  {
+   "text": "menang",
+   "start": 66.64,
+   "end": 66.9,
+   "scene": 5
+  },
+  {
+   "text": "duel",
+   "start": 66.9,
+   "end": 67.16,
+   "scene": 5
+  },
+  {
+   "text": "melawan",
+   "start": 67.16,
+   "end": 67.54,
+   "scene": 5
+  },
+  {
+   "text": "Hincapié.",
+   "start": 67.54,
+   "end": 68.8,
+   "scene": 5
+  },
+  {
+   "text": "Empat-dua.",
+   "start": 68.8,
+   "end": 70.06,
+   "scene": 5
+  },
+  {
+   "text": "Sekarang",
+   "start": 70.06,
+   "end": 70.58,
+   "scene": 6
+  },
+  {
+   "text": "lihat",
+   "start": 70.8,
+   "end": 71.02,
+   "scene": 6
+  },
+  {
+   "text": "angkanya.",
+   "start": 71.02,
+   "end": 71.44,
+   "scene": 6
+  },
+  {
+   "text": "Penguasaan",
+   "start": 71.94,
+   "end": 72.4,
+   "scene": 6
+  },
+  {
+   "text": "bola:",
+   "start": 72.4,
+   "end": 72.54,
+   "scene": 6
+  },
+  {
+   "text": "lima",
+   "start": 72.54,
+   "end": 72.771,
+   "scene": 6
+  },
+  {
+   "text": "puluh,",
+   "start": 72.771,
+   "end": 73.06,
+   "scene": 6
+  },
+  {
+   "text": "lima",
+   "start": 73.06,
+   "end": 73.291,
+   "scene": 6
+  },
+  {
+   "text": "puluh.",
+   "start": 73.291,
+   "end": 73.58,
+   "scene": 6
+  },
+  {
+   "text": "Tembakan:",
+   "start": 74.1,
+   "end": 74.6,
+   "scene": 6
+  },
+  {
+   "text": "Arsenal",
+   "start": 74.96,
+   "end": 75.1,
+   "scene": 6
+  },
+  {
+   "text": "tujuh",
+   "start": 75.1,
+   "end": 75.27,
+   "scene": 6
+  },
+  {
+   "text": "belas,",
+   "start": 75.27,
+   "end": 75.44,
+   "scene": 6
+  },
+  {
+   "text": "Madrid",
+   "start": 76.02,
+   "end": 76.24,
+   "scene": 6
+  },
+  {
+   "text": "cuma",
+   "start": 76.24,
+   "end": 76.327,
+   "scene": 6
+  },
+  {
+   "text": "sebelas.",
+   "start": 76.327,
+   "end": 76.48,
+   "scene": 6
+  },
+  {
+   "text": "Tapi",
+   "start": 77.32,
+   "end": 77.68,
+   "scene": 6
+  },
+  {
+   "text": "yang",
+   "start": 77.68,
+   "end": 77.8,
+   "scene": 6
+  },
+  {
+   "text": "tepat",
+   "start": 77.8,
+   "end": 77.96,
+   "scene": 6
+  },
+  {
+   "text": "sasaran?",
+   "start": 77.96,
+   "end": 78.32,
+   "scene": 6
+  },
+  {
+   "text": "Arsenal",
+   "start": 78.64,
+   "end": 78.94,
+   "scene": 6
+  },
+  {
+   "text": "tiga...",
+   "start": 78.94,
+   "end": 79.28,
+   "scene": 6
+  },
+  {
+   "text": "Madrid",
+   "start": 79.68,
+   "end": 79.9,
+   "scene": 6
+  },
+  {
+   "text": "enam.",
+   "start": 79.9,
+   "end": 80.22,
+   "scene": 6
+  },
+  {
+   "text": "Dan",
+   "start": 80.74,
+   "end": 81.02,
+   "scene": 6
+  },
+  {
+   "text": "duel?",
+   "start": 81.02,
+   "end": 81.28,
+   "scene": 6
+  },
+  {
+   "text": "Madrid",
+   "start": 81.74,
+   "end": 82.04,
+   "scene": 6
+  },
+  {
+   "text": "menang",
+   "start": 82.04,
+   "end": 82.34,
+   "scene": 6
+  },
+  {
+   "text": "empat",
+   "start": 82.34,
+   "end": 82.547,
+   "scene": 6
+  },
+  {
+   "text": "puluh",
+   "start": 82.547,
+   "end": 82.754,
+   "scene": 6
+  },
+  {
+   "text": "tiga",
+   "start": 82.754,
+   "end": 82.92,
+   "scene": 6
+  },
+  {
+   "text": "kali,",
+   "start": 82.92,
+   "end": 83.32,
+   "scene": 6
+  },
+  {
+   "text": "Arsenal",
+   "start": 83.66,
+   "end": 84.08,
+   "scene": 6
+  },
+  {
+   "text": "hanya",
+   "start": 84.08,
+   "end": 84.58,
+   "scene": 6
+  },
+  {
+   "text": "dua",
+   "start": 84.58,
+   "end": 84.689,
+   "scene": 6
+  },
+  {
+   "text": "puluh",
+   "start": 84.689,
+   "end": 84.871,
+   "scene": 6
+  },
+  {
+   "text": "dua.",
+   "start": 84.871,
+   "end": 84.98,
+   "scene": 6
+  },
+  {
+   "text": "Arsenal",
+   "start": 85.79,
+   "end": 86.12,
+   "scene": 6
+  },
+  {
+   "text": "tidak",
+   "start": 86.12,
+   "end": 86.42,
+   "scene": 6
+  },
+  {
+   "text": "kalah",
+   "start": 86.42,
+   "end": 86.74,
+   "scene": 6
+  },
+  {
+   "text": "dalam",
+   "start": 86.74,
+   "end": 86.88,
+   "scene": 6
+  },
+  {
+   "text": "penguasaan",
+   "start": 86.88,
+   "end": 87.3,
+   "scene": 6
+  },
+  {
+   "text": "bola.",
+   "start": 87.3,
+   "end": 87.46,
+   "scene": 6
+  },
+  {
+   "text": "Arsenal",
+   "start": 87.82,
+   "end": 88.18,
+   "scene": 6
+  },
+  {
+   "text": "kalah",
+   "start": 88.18,
+   "end": 88.78,
+   "scene": 6
+  },
+  {
+   "text": "di",
+   "start": 88.78,
+   "end": 88.92,
+   "scene": 6
+  },
+  {
+   "text": "setiap",
+   "start": 88.92,
+   "end": 89.26,
+   "scene": 6
+  },
+  {
+   "text": "momen",
+   "start": 89.26,
+   "end": 89.72,
+   "scene": 6
+  },
+  {
+   "text": "yang",
+   "start": 89.72,
+   "end": 89.84,
+   "scene": 6
+  },
+  {
+   "text": "menentukan.",
+   "start": 89.84,
+   "end": 90.26,
+   "scene": 6
+  },
+  {
+   "text": "Babak",
+   "start": 90.88,
+   "end": 91.54,
+   "scene": 7
+  },
+  {
+   "text": "kedua?",
+   "start": 91.54,
+   "end": 91.76,
+   "scene": 7
+  },
+  {
+   "text": "Arteta",
+   "start": 92.26,
+   "end": 92.58,
+   "scene": 7
+  },
+  {
+   "text": "memasukkan",
+   "start": 92.58,
+   "end": 93.1,
+   "scene": 7
+  },
+  {
+   "text": "Saliba,",
+   "start": 93.1,
+   "end": 93.48,
+   "scene": 7
+  },
+  {
+   "text": "pertahanan",
+   "start": 93.82,
+   "end": 94.22,
+   "scene": 7
+  },
+  {
+   "text": "lebih",
+   "start": 94.22,
+   "end": 94.38,
+   "scene": 7
+  },
+  {
+   "text": "rapat,",
+   "start": 94.38,
+   "end": 94.7,
+   "scene": 7
+  },
+  {
+   "text": "kedua",
+   "start": 94.98,
+   "end": 95.26,
+   "scene": 7
+  },
+  {
+   "text": "tim",
+   "start": 95.26,
+   "end": 95.46,
+   "scene": 7
+  },
+  {
+   "text": "sama-sama",
+   "start": 95.46,
+   "end": 95.92,
+   "scene": 7
+  },
+  {
+   "text": "membentur",
+   "start": 95.92,
+   "end": 96.32,
+   "scene": 7
+  },
+  {
+   "text": "tiang...",
+   "start": 96.32,
+   "end": 96.58,
+   "scene": 7
+  },
+  {
+   "text": "tapi",
+   "start": 96.92,
+   "end": 97.26,
+   "scene": 7
+  },
+  {
+   "text": "tidak",
+   "start": 97.26,
+   "end": 97.68,
+   "scene": 7
+  },
+  {
+   "text": "ada",
+   "start": 97.68,
+   "end": 97.84,
+   "scene": 7
+  },
+  {
+   "text": "gol",
+   "start": 97.84,
+   "end": 97.94,
+   "scene": 7
+  },
+  {
+   "text": "lagi.",
+   "start": 97.94,
+   "end": 98.18,
+   "scene": 7
+  },
+  {
+   "text": "Pertandingan",
+   "start": 98.76,
+   "end": 99.18,
+   "scene": 7
+  },
+  {
+   "text": "ini",
+   "start": 99.18,
+   "end": 99.4,
+   "scene": 7
+  },
+  {
+   "text": "sudah",
+   "start": 99.4,
+   "end": 99.6,
+   "scene": 7
+  },
+  {
+   "text": "selesai",
+   "start": 99.6,
+   "end": 100.1,
+   "scene": 7
+  },
+  {
+   "text": "di",
+   "start": 100.1,
+   "end": 100.24,
+   "scene": 7
+  },
+  {
+   "text": "babak",
+   "start": 100.24,
+   "end": 100.48,
+   "scene": 7
+  },
+  {
+   "text": "pertama.",
+   "start": 100.48,
+   "end": 100.76,
+   "scene": 7
+  },
+  {
+   "text": "Hasilnya:",
+   "start": 101.72,
+   "end": 102.38,
+   "scene": 8
+  },
+  {
+   "text": "kemenangan",
+   "start": 102.82,
+   "end": 103.2,
+   "scene": 8
+  },
+  {
+   "text": "pertama",
+   "start": 103.2,
+   "end": 103.46,
+   "scene": 8
+  },
+  {
+   "text": "Real",
+   "start": 103.46,
+   "end": 103.78,
+   "scene": 8
+  },
+  {
+   "text": "Madrid",
+   "start": 103.78,
+   "end": 104.02,
+   "scene": 8
+  },
+  {
+   "text": "atas",
+   "start": 104.02,
+   "end": 104.3,
+   "scene": 8
+  },
+  {
+   "text": "Arsenal",
+   "start": 104.3,
+   "end": 104.7,
+   "scene": 8
+  },
+  {
+   "text": "dalam",
+   "start": 104.7,
+   "end": 104.98,
+   "scene": 8
+  },
+  {
+   "text": "sejarah",
+   "start": 104.98,
+   "end": 105.56,
+   "scene": 8
+  },
+  {
+   "text": "pertemuan",
+   "start": 105.56,
+   "end": 105.92,
+   "scene": 8
+  },
+  {
+   "text": "resmi.",
+   "start": 105.92,
+   "end": 106.26,
+   "scene": 8
+  },
+  {
+   "text": "Enam",
+   "start": 106.86,
+   "end": 107.14,
+   "scene": 8
+  },
+  {
+   "text": "menang",
+   "start": 107.14,
+   "end": 107.44,
+   "scene": 8
+  },
+  {
+   "text": "dari",
+   "start": 107.44,
+   "end": 107.64,
+   "scene": 8
+  },
+  {
+   "text": "enam",
+   "start": 107.64,
+   "end": 107.86,
+   "scene": 8
+  },
+  {
+   "text": "laga,",
+   "start": 107.86,
+   "end": 108.2,
+   "scene": 8
+  },
+  {
+   "text": "lolos",
+   "start": 108.52,
+   "end": 108.76,
+   "scene": 8
+  },
+  {
+   "text": "ke",
+   "start": 108.76,
+   "end": 108.84,
+   "scene": 8
+  },
+  {
+   "text": "enam",
+   "start": 108.84,
+   "end": 108.929,
+   "scene": 8
+  },
+  {
+   "text": "belas",
+   "start": 108.929,
+   "end": 109.04,
+   "scene": 8
+  },
+  {
+   "text": "besar.",
+   "start": 109.04,
+   "end": 109.38,
+   "scene": 8
+  },
+  {
+   "text": "Mbappé",
+   "start": 110.0,
+   "end": 110.291,
+   "scene": 8
+  },
+  {
+   "text": "mencetak",
+   "start": 110.291,
+   "end": 110.68,
+   "scene": 8
+  },
+  {
+   "text": "gol",
+   "start": 110.68,
+   "end": 110.86,
+   "scene": 8
+  },
+  {
+   "text": "di",
+   "start": 110.86,
+   "end": 111.06,
+   "scene": 8
+  },
+  {
+   "text": "delapan",
+   "start": 111.06,
+   "end": 111.36,
+   "scene": 8
+  },
+  {
+   "text": "laga",
+   "start": 111.36,
+   "end": 111.72,
+   "scene": 8
+  },
+  {
+   "text": "Liga",
+   "start": 111.72,
+   "end": 111.82,
+   "scene": 8
+  },
+  {
+   "text": "Champions",
+   "start": 111.82,
+   "end": 112.22,
+   "scene": 8
+  },
+  {
+   "text": "beruntun,",
+   "start": 112.22,
+   "end": 112.9,
+   "scene": 8
+  },
+  {
+   "text": "melewati",
+   "start": 113.22,
+   "end": 113.56,
+   "scene": 8
+  },
+  {
+   "text": "rekor",
+   "start": 113.56,
+   "end": 113.81,
+   "scene": 8
+  },
+  {
+   "text": "Messi.",
+   "start": 113.81,
+   "end": 114.06,
+   "scene": 8
+  },
+  {
+   "text": "Dan",
+   "start": 114.56,
+   "end": 114.84,
+   "scene": 8
+  },
+  {
+   "text": "Arsenal...",
+   "start": 114.84,
+   "end": 115.22,
+   "scene": 8
+  },
+  {
+   "text": "enam",
+   "start": 115.78,
+   "end": 116.04,
+   "scene": 8
+  },
+  {
+   "text": "laga",
+   "start": 116.04,
+   "end": 116.54,
+   "scene": 8
+  },
+  {
+   "text": "tanpa",
+   "start": 116.54,
+   "end": 117.16,
+   "scene": 8
+  },
+  {
+   "text": "kemenangan.",
+   "start": 117.16,
+   "end": 117.64,
+   "scene": 8
+  },
+  {
+   "text": "Satu",
+   "start": 118.48,
+   "end": 119.04,
+   "scene": 9
+  },
+  {
+   "text": "pertanyaan",
+   "start": 119.04,
+   "end": 119.46,
+   "scene": 9
+  },
+  {
+   "text": "untukmu:",
+   "start": 119.46,
+   "end": 119.74,
+   "scene": 9
+  },
+  {
+   "text": "kalau",
+   "start": 120.2,
+   "end": 120.42,
+   "scene": 9
+  },
+  {
+   "text": "kamu",
+   "start": 120.42,
+   "end": 120.64,
+   "scene": 9
+  },
+  {
+   "text": "jadi",
+   "start": 120.64,
+   "end": 120.82,
+   "scene": 9
+  },
+  {
+   "text": "Arteta,",
+   "start": 120.82,
+   "end": 121.24,
+   "scene": 9
+  },
+  {
+   "text": "apa",
+   "start": 121.7,
+   "end": 121.94,
+   "scene": 9
+  },
+  {
+   "text": "yang",
+   "start": 121.94,
+   "end": 122.08,
+   "scene": 9
+  },
+  {
+   "text": "kamu",
+   "start": 122.08,
+   "end": 122.28,
+   "scene": 9
+  },
+  {
+   "text": "ubah",
+   "start": 122.28,
+   "end": 122.54,
+   "scene": 9
+  },
+  {
+   "text": "setelah",
+   "start": 122.54,
+   "end": 122.86,
+   "scene": 9
+  },
+  {
+   "text": "tertinggal",
+   "start": 122.86,
+   "end": 123.24,
+   "scene": 9
+  },
+  {
+   "text": "dua",
+   "start": 123.24,
+   "end": 123.46,
+   "scene": 9
+  },
+  {
+   "text": "gol",
+   "start": 123.46,
+   "end": 123.68,
+   "scene": 9
+  },
+  {
+   "text": "di",
+   "start": 123.68,
+   "end": 123.82,
+   "scene": 9
+  },
+  {
+   "text": "menit",
+   "start": 123.82,
+   "end": 123.98,
+   "scene": 9
+  },
+  {
+   "text": "keempat?",
+   "start": 123.98,
+   "end": 124.26,
+   "scene": 9
+  },
+  {
+   "text": "Tulis",
+   "start": 124.74,
+   "end": 125.1,
+   "scene": 9
+  },
+  {
+   "text": "di",
+   "start": 125.1,
+   "end": 125.18,
+   "scene": 9
+  },
+  {
+   "text": "kolom",
+   "start": 125.18,
+   "end": 125.34,
+   "scene": 9
+  },
+  {
+   "text": "komentar.",
+   "start": 125.34,
+   "end": 125.64,
+   "scene": 9
+  }
+ ]
+}

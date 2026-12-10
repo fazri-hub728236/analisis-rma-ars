@@ -8,14 +8,21 @@ The raw words are then aligned to naskah.txt by tools/build_captions.py.
 import json
 from pathlib import Path
 
+import subprocess
+
+import numpy as np
 from faster_whisper import WhisperModel
 
 ROOT = Path(__file__).resolve().parent.parent
 script = (ROOT / "naskah.txt").read_text(encoding="utf-8")
 
+# decode with ffmpeg (the installed PyAV is too new for faster-whisper 1.2.1)
+pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "narasi.wav"), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+
 model = WhisperModel("small", device="cpu", compute_type="int8")
 segments, info = model.transcribe(
-    str(ROOT / "narasi.wav"),
+    audio,
     language="id",
     word_timestamps=True,
     beam_size=5,
