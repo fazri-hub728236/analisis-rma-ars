@@ -58,6 +58,7 @@
     const hin = T.piece({ team: "ars", num: 5, name: "Hincapié", x: 40, y: 94 });
     ars.skelly.hide(tl, t1);
     hin.appear(tl, t1);
+    ars.hincapie = hin;
     rma.courtois.standUp(tl, t1);
     const mv = (p, x, y) => p.moveTo(tl, t1, 0, x, y);
     mv(rma.valverde, 67, 104);

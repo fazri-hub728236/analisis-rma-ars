@@ -84,13 +84,17 @@
     const line = FX.sentence(root);
     const call = FX.callout(root);
     const alert = FX.alertWord(root);
+    const sub = FX.subCard(root);
+    const facts = FX.factDeck(root);
+    const ask = FX.sentence(root, { top: 470, dim: true });
+    const cmt = FX.commentPrompt(root);
     const goal = FX.goalFlash(root);
     const rw = FX.rewind(root);
     FX.vignette(root);
     FX.brandPill(root);
     const follow = FX.followCard(root);
 
-    const ctx = { tl, T, world, ars, rma, ball, tag, bug, gtl, big, goal, rw, vs, line, call, alert };
+    const ctx = { tl, T, world, ars, rma, ball, tag, bug, gtl, big, goal, rw, vs, line, call, alert, sub, facts, ask, cmt };
     for (const n of Object.keys(window.SCENES || {}).sort((a, b) => a - b)) window.SCENES[n](ctx);
 
     // scene 9: end card after the narration

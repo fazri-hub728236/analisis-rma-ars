@@ -230,6 +230,8 @@
     T.ball = (b) => ball(T, b);
     T.arrow = (kind, pts, a) => arrow(T, kind, pts, a);
     T.zone = (z) => zone(T, z);
+    T.box = (b) => box(T, b);
+    T.postHit = (tl, t, x, y) => postHit(T, tl, t, x, y);
     return T;
   }
 
@@ -543,6 +545,177 @@
     return F;
   }
 
+  // ------------------------------------------------------------------ 2D: substitution
+
+  /** "KELUAR x / MASUK y" with a red down and a green up arrow. */
+  function subCard(parent, opts) {
+    const o = Object.assign({ left: 60, top: 420 }, opts);
+    const c = H("div", { class: "sub", style: `left:${o.left}px;top:${o.top}px;opacity:0` }, parent);
+    const row = (cls, arrow, word) => {
+      const r = H("div", { class: "row " + cls }, c);
+      H("span", { class: "ar", text: arrow }, r);
+      H("span", { class: "w", text: word }, r);
+      return H("span", { class: "nm", text: "" }, r);
+    };
+    const out = row("out", "▼", "KELUAR");
+    const inn = row("in", "▲", "MASUK");
+    const C = { el: c };
+    C.show = function (tl, t, who) {
+      tl.set(out, { innerText: who.out }, t);
+      tl.set(inn, { innerText: who.in }, t);
+      tl.fromTo(c, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, t);
+      tl.fromTo(c.children[0], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35 }, t + 0.15);
+      tl.fromTo(c.children[1], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35 }, t + 0.45);
+      return C;
+    };
+    C.hide = function (tl, t) {
+      tl.to(c, { opacity: 0, x: -40, duration: 0.3 }, t);
+      return C;
+    };
+    return C;
+  }
+
+  // ------------------------------------------------------------------ board: highlight box + post flash
+
+  /** Square highlight on the board around a block of pieces. opts: { x, y, w, h, color }. */
+  function box(T, opts) {
+    const o = Object.assign({ color: "#2EC4F1" }, opts);
+    const g = S("g", { opacity: 0 }, T.ink);
+    S("rect", { x: o.x, y: o.y, width: o.w, height: o.h, rx: 1.2, fill: o.color, "fill-opacity": 0.12 }, g);
+    const edge = S("rect", { x: o.x, y: o.y, width: o.w, height: o.h, rx: 1.2, fill: "none", stroke: o.color, "stroke-width": 0.45, filter: T.fx.soft }, g);
+    const B = { g };
+    B.show = function (tl, t) {
+      tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.4 }, t);
+      tl.fromTo(edge, { attr: { "stroke-dasharray": "0 400" } }, { attr: { "stroke-dasharray": "400 0" }, duration: 0.7, ease: "power2.out" }, t);
+      return B;
+    };
+    B.pulse = function (tl, t, dur) {
+      const n = Math.max(1, Math.floor(dur / 0.8));
+      for (let i = 0; i < n; i++) tl.fromTo(edge, { attr: { "stroke-width": 0.9 } }, { attr: { "stroke-width": 0.4 }, duration: 0.75, ease: "sine.out", immediateRender: false }, t + i * 0.8);
+      return B;
+    };
+    B.hide = function (tl, t) {
+      tl.to(g, { opacity: 0, duration: 0.35 }, t);
+      return B;
+    };
+    return B;
+  }
+
+  /** A tiny star-flash where the ball hits the woodwork. */
+  function postHit(T, tl, t, x, y) {
+    const g = S("g", { opacity: 0 }, T.ink);
+    S("circle", { cx: x, cy: y, r: 2.2, fill: "#ffffff", filter: T.fx.hot }, g);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      S("line", { x1: x + Math.cos(a) * 1.4, y1: y + Math.sin(a) * 1.4, x2: x + Math.cos(a) * 4.2, y2: y + Math.sin(a) * 4.2, stroke: "#fff6c8", "stroke-width": 0.4, "stroke-linecap": "round" }, g);
+    }
+    tl.fromTo(g, { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.06 }, { opacity: 0.6, duration: 0.1 }, { opacity: 1, duration: 0.06 }, { opacity: 0, duration: 0.4 }] }, t);
+    tl.fromTo(g, { scale: 0.4, transformOrigin: `${x}px ${y}px` }, { scale: 1.3, duration: 0.6, ease: "power2.out" }, t);
+  }
+
+  // ------------------------------------------------------------------ 2D: fact deck
+
+  /**
+   * Fact cards for the results scene. One dark backdrop and one card; page() swaps the title and
+   * sub line, and the rows (checks, counter, circles) are revealed on their own times.
+   */
+  function factDeck(parent) {
+    const d = H("div", { class: "facts", style: "opacity:0" }, parent);
+    const card = H("div", { class: "card" }, d);
+    const title = H("div", { class: "ti" }, card);
+    const sub = H("div", { class: "su" }, card);
+    const rowC = H("div", { class: "row checks", style: "opacity:0;display:none" }, card);
+    const checks = [];
+    for (let i = 0; i < 6; i++) {
+      const c = S("svg", { viewBox: "0 0 40 40", width: 92, height: 92, style: "opacity:0" }, rowC);
+      S("circle", { cx: 20, cy: 20, r: 18, fill: "#F4C542", stroke: "#fff3c2", "stroke-width": 2 }, c);
+      S("path", { d: "M11 21 l6 6 l12 -13", fill: "none", stroke: "#0B1426", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round" }, c);
+      checks.push(c);
+    }
+    const cnt = H("div", { class: "row counter", style: "opacity:0;display:none" }, card);
+    const cntN = H("span", { class: "n", text: "1" }, cnt);
+    H("span", { class: "x", text: "LAGA" }, cnt);
+    const rowO = H("div", { class: "row circles", style: "opacity:0;display:none" }, card);
+    const circles = [];
+    for (let i = 0; i < 6; i++) circles.push(H("div", { class: "o", style: "opacity:0" }, rowO));
+    const note = H("div", { class: "note", style: "opacity:0;display:none" }, card);
+    const rows = [rowC, cnt, rowO, note];
+    const F = { el: d };
+    F.open = function (tl, t) {
+      tl.to(d, { opacity: 1, duration: 0.4 }, t);
+      return F;
+    };
+    F.close = function (tl, t) {
+      tl.to(d, { opacity: 0, duration: 0.4 }, t);
+      return F;
+    };
+    /** New page: { title, sub, tone } — tone "grey" greys the whole card. */
+    F.page = function (tl, t, p) {
+      tl.to(rows, { opacity: 0, duration: 0.15 }, t - 0.15);
+      tl.set(title, { innerText: p.title }, t);
+      tl.set(sub, { innerText: p.sub || "" }, t);
+      tl.set(card, { attr: { class: "card" + (p.tone ? " " + p.tone : "") } }, t);
+      tl.set(rows, { display: "none" }, t);
+      tl.fromTo(card, { scale: 0.82, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, t);
+      tl.fromTo(title, { scale: 1.4 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t + 0.05);
+      return F;
+    };
+    F.checks = function (tl, t, step) {
+      tl.set(checks, { opacity: 0 }, t);
+      tl.set(rowC, { display: "flex" }, t);
+      tl.to(rowC, { opacity: 1, duration: 0.2 }, t);
+      checks.forEach((c, i) => tl.fromTo(c, { opacity: 0, scale: 0.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t + i * (step || 0.16)));
+      return F;
+    };
+    /** Count from 1 up to n over dur, one beat per number. */
+    F.count = function (tl, t, n, dur) {
+      tl.set(cnt, { display: "flex" }, t);
+      tl.to(cnt, { opacity: 1, duration: 0.2 }, t);
+      const st = dur / (n - 1);
+      for (let i = 1; i <= n; i++) {
+        tl.set(cntN, { innerText: i }, t + (i - 1) * st);
+        tl.fromTo(cntN, { scale: 1.35 }, { scale: 1, duration: Math.min(0.3, st), ease: "power2.out", immediateRender: false }, t + (i - 1) * st);
+      }
+      return F;
+    };
+    F.circles = function (tl, t, step) {
+      tl.set(rowO, { display: "flex" }, t);
+      tl.to(rowO, { opacity: 1, duration: 0.2 }, t);
+      circles.forEach((c, i) => tl.fromTo(c, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, t + i * (step || 0.12)));
+      return F;
+    };
+    F.note = function (tl, t, text) {
+      tl.set(note, { innerText: text, display: "inline-block" }, t);
+      tl.fromTo(note, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, t);
+      return F;
+    };
+    return F;
+  }
+
+  // ------------------------------------------------------------------ 2D: comment prompt
+
+  /** Small pulsing comment bubble with a line of text. */
+  function commentPrompt(parent, opts) {
+    const o = Object.assign({ left: 90, top: 1080, text: "TULIS DI KOMENTAR" }, opts);
+    const c = H("div", { class: "cmt", style: `left:${o.left}px;top:${o.top}px;opacity:0` }, parent);
+    const ic = S("svg", { viewBox: "0 0 48 44", width: 70, height: 64 }, c);
+    S("path", { d: "M6 4 h36 a4 4 0 0 1 4 4 v20 a4 4 0 0 1 -4 4 h-20 l-10 9 v-9 h-6 a4 4 0 0 1 -4 -4 v-20 a4 4 0 0 1 4 -4 Z", fill: "#ffffff" }, ic);
+    for (const x of [15, 24, 33]) S("circle", { cx: x, cy: 18, r: 3, fill: "#0B1426" }, ic);
+    H("span", { text: o.text }, c);
+    const C = { el: c };
+    C.show = function (tl, t, dur) {
+      tl.fromTo(c, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t);
+      const n = Math.max(1, Math.floor((dur || 2) / 0.7));
+      for (let i = 0; i < n; i++) tl.fromTo(ic, { scale: 1 }, { keyframes: [{ scale: 1.22, duration: 0.18, ease: "power2.out" }, { scale: 1, duration: 0.4, ease: "power2.in" }], immediateRender: false }, t + 0.4 + i * 0.7);
+      return C;
+    };
+    C.hide = function (tl, t) {
+      tl.to(c, { opacity: 0, duration: 0.3 }, t);
+      return C;
+    };
+    return C;
+  }
+
   // ------------------------------------------------------------------ 2D: position tag
 
   /** Small "ilustrasi posisi" tag in a screen corner. */
@@ -615,14 +788,16 @@
     const run = H("div", { class: "run" }, g);
     const W = 780;
     const pos = (m) => (m / o.end) * W;
-    for (const m of [0, 15, 30, 45]) H("div", { class: "tick", text: m + "'", style: `left:${pos(m)}px` }, g);
+    const ticks = [0, 15, 30, 45].map((m) => H("div", { class: "tick", text: m + "'", style: `left:${pos(m)}px` }, g));
     let lastX = -999;
     let lift = 0;
+    const lifts = [];
     const marks = o.goals.map((q) => {
       const x = pos(q.min);
       // goals close together: lift every other minute label so they never overlap
       lift = x - lastX < 70 && lift === 0 ? 34 : 0;
       lastX = x;
+      lifts.push(lift);
       const mk = H("div", { class: "mark", style: `left:${x}px;opacity:0` }, g);
       H("div", { class: "dot " + q.team }, mk);
       H("div", { class: "min", text: q.label || q.min + "'", style: `top:${-50 - lift}px` }, mk);
@@ -637,6 +812,40 @@
     };
     G.hide = function (tl, t) {
       tl.to(g, { opacity: 0, y: -16, duration: 0.3 }, t);
+      return G;
+    };
+    /**
+     * Stretch the line to the full match (0'–end2'): the first half squeezes left, 60'/75'/90' ticks
+     * appear and the second half shows as an empty dashed stretch. Uses transforms only.
+     */
+    G.extend = function (tl, t, end2) {
+      const e2 = end2 || 93;
+      const pos2 = (m) => (m / e2) * W;
+      [0, 15, 30, 45].forEach((m, i) => tl.to(ticks[i], { x: pos2(m) - pos(m), duration: 0.8, ease: "power3.inOut" }, t));
+      let last = -999;
+      let lf = 0;
+      marks.forEach((mk, i) => {
+        const x2 = pos2(o.goals[i].min);
+        lf = x2 - last < 70 && lf === 0 ? 34 : 0;
+        last = x2;
+        tl.to(mk, { x: x2 - pos(o.goals[i].min), duration: 0.8, ease: "power3.inOut" }, t);
+        tl.to(mk.querySelector(".min"), { y: lifts[i] - lf, duration: 0.8, ease: "power3.inOut" }, t);
+      });
+      tl.to(run, { scaleX: 48 / e2, duration: 0.8, ease: "power3.inOut" }, t);
+      const h2 = H("div", { class: "h2", style: `left:${pos2(45)}px;width:${W - pos2(45)}px;opacity:0` }, g);
+      G.h2 = H("div", { class: "h2lab", text: "", style: `left:${(pos2(45) + W) / 2}px;opacity:0` }, g);
+      gsap.set(G.h2, { xPercent: -50 });
+      tl.fromTo(h2, { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" }, t + 0.5);
+      [60, 75, 90].forEach((m, i) => {
+        const tk = H("div", { class: "tick", text: m + "'", style: `left:${pos2(m)}px;opacity:0` }, g);
+        tl.to(tk, { opacity: 1, duration: 0.3 }, t + 0.7 + i * 0.12);
+      });
+      return G;
+    };
+    /** A label over the (empty) second half, e.g. "0 GOL". */
+    G.half2 = function (tl, t, text) {
+      tl.set(G.h2, { innerText: text }, t);
+      tl.fromTo(G.h2, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, t);
       return G;
     };
     /** Grow the cyan progress line up to a minute. */
@@ -825,9 +1034,19 @@
 
   /** A sentence set large in the middle; lines: [{ text, color }]. Each line pops in on its own time. */
   function sentence(parent, opts) {
-    const o = Object.assign({ top: 560 }, opts);
+    const o = Object.assign({ top: 560, dim: false }, opts);
+    const dim = o.dim ? H("div", { class: "dim", style: "opacity:0" }, parent) : null;
     const box = H("div", { class: "sentence", style: `top:${o.top}px` }, parent);
     const S2 = { el: box, lines: [] };
+    S2.dim = function (tl, t) {
+      if (dim) tl.to(dim, { opacity: 1, duration: 0.4 }, t);
+      return S2;
+    };
+    S2.hide = function (tl, t) {
+      tl.to(box, { opacity: 0, duration: 0.3 }, t);
+      if (dim) tl.to(dim, { opacity: 0, duration: 0.3 }, t);
+      return S2;
+    };
     S2.add = function (text, color) {
       const l = H("div", { class: "ln", text, style: `color:${color || "#fff"};opacity:0` }, box);
       S2.lines.push(l);
@@ -874,5 +1093,5 @@
     return G;
   }
 
-  window.FX = { room, vignette, table, scoreBug, goalTimeline, chapterCard, vsSplit, goalFlash, posTag, brandPill, bigText, rewind, followCard, alertWord, callout, sentence, curve, rng, K };
+  window.FX = { room, vignette, table, scoreBug, goalTimeline, chapterCard, vsSplit, goalFlash, posTag, brandPill, bigText, rewind, followCard, alertWord, callout, sentence, subCard, factDeck, commentPrompt, curve, rng, K };
 })();
