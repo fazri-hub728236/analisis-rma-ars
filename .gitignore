@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# renders and video
+renders/
+snapshots/
+*.mp4
+*.mov
+*.webm
+
+# HyperFrames local state
+.hyperframes/
+
+# temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+__pycache__/
+tools/whisper_raw.json
+
+# secrets: never commit
+.env
+.env.*
+*.pem
+*.key

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #0a0a0b;
+        --panel: #161618;
+        --merah: #e11d2e;
+        --teks: #ffffff;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: Inter, Arial, sans-serif;
+        color: var(--teks);
+      }
+      #title {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 96px;
+        font-weight: 900;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 125.76 s of narration + 2 s tail -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="127.76" data-width="1080" data-height="1920">
+      <h1 id="title" class="clip" data-start="0" data-duration="127.76" data-track-index="0">ARSENAL 2-4 REAL MADRID</h1>
+
+      <!-- narration (source file, read only) -->
+      <audio id="narasi" src="narasi.wav" data-start="0" data-duration="127.76" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 127.76 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
