@@ -25,9 +25,10 @@
 
     // 2B — close on Rice
     T.camera(tl, 14.6, { x: 36, y: 56, zoom: 1.45, tilt: 52, spin: 8 }, 0);
-    T.camera(tl, 14.6, { zoom: 1.55, spin: 4 }, 3.0, "none");
-    ars.rice.say(tl, 14.84, 2.2);
+    T.camera(tl, 14.6, { x: 40, y: 58, zoom: 1.5, spin: 2 }, 3.0, "power1.inOut");
+    ars.rice.say(tl, 14.84, 0.9); // off before he falls (the label rotates with the body)
     ars.rice.slip(tl, 15.3, 2.5);
+    tl.to(ars.rice.name, { opacity: 0, duration: 0.15 }, 15.6);
     ars.rice.fall(tl, 15.8, 1);
     ball.along(tl, 15.5, 1.1, [[35.5, 55.5], [42, 58], [46, 61]], { ease: "power2.out", trail: false });
     rma.diomande.moveTo(tl, 15.6, 1.2, 46, 62);

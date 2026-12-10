@@ -62,6 +62,10 @@
     }
     const ball = T.ball({ x: 34, y: 57 });
 
+    // the table fades out before the brand pill and caption area, so nothing on the pitch sits under them
+    const floor = document.createElement("div");
+    floor.style.cssText = "position:absolute;left:0;right:0;top:1060px;bottom:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,7,15,0) 0,rgba(4,7,15,0.92) 140px,#04070f 200px)";
+    root.appendChild(floor);
     // 2D overlays
     const tag = FX.posTag(root);
     const bug = FX.scoreBug(root);
